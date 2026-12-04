@@ -119,6 +119,42 @@
         ::-webkit-scrollbar-thumb { background: #133e7c; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
     </style>
+
+<style id="modern-v3">
+:root{--page:#f1f5fb;--panel:#fff;--soft:#edf2f9;--ink:#172b49;--muted:#52647e;--line:#dce5f0;--accent:#2458c6;--gold:#946b13;--shadow:0 8px 30px #17365b0b;color-scheme:light}
+:root[data-theme=dark]{--page:#0b1930;--panel:#142640;--soft:#102039;--ink:#eef4ff;--muted:#b6c6dc;--line:#304762;--accent:#91b8ff;--gold:#f0cf78;--shadow:0 8px 30px #0002;color-scheme:dark}
+body.cyber-bg{background:radial-gradient(ellipse at 85% 0%,#5785d615,transparent 50%),var(--page);color:var(--ink);font-size:14px;display:block}
+body .glass-panel,body .glass-panel:hover{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+body header,body footer{background:var(--panel)!important;border-color:var(--line)!important;color:var(--ink)}
+body :is(.text-white,.text-slate-100,.text-slate-200){color:var(--ink)}
+body :is(.text-slate-300,.text-slate-400,.text-slate-500){color:var(--muted)}
+body [class*="text-amber-" ]{color:var(--gold)}
+body [class*="text-cyan-"],body [class*="text-blue-"],body [class*="text-indigo-"]{color:var(--accent)}
+body [class*="text-emerald-"]{color:#16805a} :root[data-theme=dark] body [class*="text-emerald-"]{color:#75e3b4}
+body [class*="text-rose-"]{color:#b42345}:root[data-theme=dark] body [class*="text-rose-"]{color:#ff9eaf}
+body :is([class*="bg-janm-"],[class*="bg-slate-9"],[class*="bg-blue-950"],[class*="bg-cyan-950"],[class*="bg-amber-950"],[class*="bg-indigo-950"],[class*="bg-emerald-950"],[class*="bg-rose-950"]):not(header):not(footer){background-color:var(--soft);background-image:none}
+body [class*="border-"]{border-color:var(--line)}
+body :is(button,a,select){transition:background .18s,box-shadow .18s;}
+body button:hover,body a:hover{filter:brightness(.96)}
+body :is(button,a,select,textarea):focus-visible{outline:3px solid #6d9bf0;outline-offset:3px}
+body textarea{background:var(--soft)!important;color:var(--ink)!important;font-size:14px!important;line-height:1.65;min-height:116px;resize:vertical;border:1px solid var(--line)!important}
+body textarea::placeholder{color:var(--muted);opacity:.85}
+body .font-mono{font-family:inherit} body .font-display{font-family:inherit}
+body #displayRealtimePrompt{background:var(--soft);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.7;overflow-wrap:anywhere;height:340px}
+body button[onclick="copyGeneratedPrompt()"],body button[onclick="launchGatewaySequence()"],body #btnModeStandard.bg-amber-500,body #btnModeGems.bg-cyan-400{background:#2458c6!important;color:white!important;box-shadow:none}
+body button[onclick="copyGeneratedPrompt()"] *{color:white!important}
+body #hyperGateway{background:var(--page)!important;overflow:auto} #warpTunnelCanvas{display:none} #hyperGateway h1{color:var(--ink);background:none} #hyperGateway .animate-aura-pulse,#hyperGateway .animate-bot-float{animation:none}
+body #hyperGateway .text-slate-950{color:white} body #hyperGateway .relative.w-64{width:180px;height:180px} body #hyperGateway .w-52{width:150px;height:150px} body #hyperGateway img.animate-bot-float{width:110px;height:110px}
+body header>div{height:auto;min-height:72px;max-width:none;flex-wrap:wrap;padding:12px 24px} body header>div>div:last-child{display:none}
+#v3shell{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1600px;margin:auto;gap:20px;padding:20px 24px} #v3shell main{padding:0;min-width:0;max-width:none} #v3sidebar{position:sticky;top:94px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+#v3sidebar button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px;border-radius:10px;color:var(--ink);font-size:13px} #v3sidebar button:hover,#v3sidebar button[aria-current=page]{background:var(--soft);color:var(--accent)} #v3sidebar small{display:block;color:var(--muted);padding:12px 10px 6px;font-size:11px;letter-spacing:.08em} #v3sidebar select{width:100%;max-width:none;color:var(--ink);font-size:12px} #v3sidebar .relative{margin:6px 0}
+#v3intro{margin:0 0 18px} #v3intro h1{font-size:28px;font-weight:800;letter-spacing:-.04em} #v3intro p{color:var(--muted);margin-top:4px} #v3theme,#v3collapse{border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);background:var(--soft)} #v3shell.compact{grid-template-columns:64px minmax(0,1fr)} #v3shell.compact #v3sidebar{padding:8px} #v3shell.compact #v3sidebar :is(span,small,.relative){display:none} #v3shell.compact #v3sidebar button{justify-content:center;padding:12px 0}
+#v3analysis{position:static!important} #v3analysis .font-mono{font-family:inherit} #v3mentor{border-top:1px solid var(--line)} #v3mentor .w-20{width:56px;height:56px} #v3mentor .w-20 img{object-fit:contain} #v3workspace>div{min-width:0} #v3workspace>div:last-child>div{position:sticky;top:94px;flex-grow:0} #v3workspace h3{white-space:normal;font-size:14px} #v3workspace h3+p{white-space:normal} #v3workspace textarea+div{flex-wrap:wrap;font-size:11px} #v3workspace .shadow-2xl{box-shadow:var(--shadow)}
+#v3notice{padding:12px 15px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:var(--panel);font-size:12px;margin-bottom:16px} #v3stats[hidden],#v3workspace[hidden],#v3analysis[hidden],#v3mentor[hidden],#v3notice[hidden]{display:none!important}
+@media(max-width:1100px){#v3shell{grid-template-columns:180px minmax(0,1fr);padding:14px;gap:14px} #v3workspace{display:block} #v3workspace>div:last-child{margin-top:16px} #v3workspace>div:last-child>div{position:static}}
+@media(max-width:700px){#v3shell,#v3shell.compact{display:block;padding:12px} #v3sidebar{position:static;display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px;padding:8px} #v3sidebar button{width:auto;padding:9px;font-size:12px} #v3sidebar small,#v3collapse{display:none} #v3sidebar .relative{width:100%} body header>div{padding:10px 12px} body header img{max-width:100px} body header .whitespace-nowrap{white-space:normal} #v3intro h1{font-size:23px} #v3workspace .truncate{white-space:normal} #v3workspace .font-mono{white-space:normal} #v3workspace button{white-space:normal} #v3mentor .font-mono{white-space:normal} }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body class="cyber-bg text-slate-100 font-sans min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-slate-950 antialiased overflow-x-hidden">
 
@@ -166,7 +202,7 @@
             <div class="pt-2">
                 <button type="button" onclick="launchGatewaySequence()" class="group relative inline-flex items-center gap-3 px-8 py-3.5 bg-gradient-to-r from-amber-500 via-amber-400 to-cyan-400 hover:from-amber-400 hover:to-cyan-300 text-slate-950 font-bold font-display text-xs tracking-wider uppercase rounded-2xl shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer z-30">
                     <i class="fa-solid fa-arrow-right-to-bracket text-base"></i>
-                    <span>MASUK KE PUSAT KECEMERLANGAN AI</span>
+                    <span>MULA BINA PROMPT</span>
                     <i class="fa-solid fa-arrow-right-long text-xs transition-transform group-hover:translate-x-1.5"></i>
                 </button>
             </div>
@@ -463,7 +499,7 @@
                             </div>
                         </div>
                         <button type="button" id="btnExpandRules" onclick="smartExpandField('rules')" class="shrink-0 whitespace-nowrap text-[11px] text-amber-300 hover:text-amber-200 flex items-center gap-1.5 font-medium bg-amber-950/50 hover:bg-amber-900/60 px-3 py-1.5 rounded-lg border border-amber-500/40 transition shadow-sm">
-                            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> <span id="labelExpandRules">Kembang Idea AI</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> <span id="labelExpandRules">Kembang Idea</span>
                         </button>
                     </div>
                     <textarea id="boxRules" rows="3" onfocus="handleFieldFocus('rules')" oninput="compileRealtimePrompt()" placeholder="Taip ringkas (cth: 'nak jadikan sebagai pereka grafik' atau 'juruaudit forensik'). Klik butang AI untuk memperkayakan watak/persona profesional sahaja tanpa mencampuri tugas/format." class="w-full bg-janm-obsidian/90 border border-janm-border rounded-xl p-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition font-sans"></textarea>
@@ -484,7 +520,7 @@
                             </div>
                         </div>
                         <button type="button" id="btnExpandTask" onclick="smartExpandField('task')" class="shrink-0 whitespace-nowrap text-[11px] text-cyan-300 hover:text-cyan-200 flex items-center gap-1.5 font-medium bg-cyan-950/50 hover:bg-cyan-900/60 px-3 py-1.5 rounded-lg border border-cyan-500/40 transition shadow-sm">
-                            <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i> <span id="labelExpandTask">Kembang Idea AI</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-cyan-400"></i> <span id="labelExpandTask">Kembang Idea</span>
                         </button>
                     </div>
                     <textarea id="boxTask" rows="3" onfocus="handleFieldFocus('task')" oninput="compileRealtimePrompt()" placeholder="Taip ringkas (cth: 'bina konsep visual poster' atau 'sediakan minit mesyuarat'). Klik butang AI untuk memperkayakan tindakan kerja secara terperinci." class="w-full bg-janm-obsidian/90 border border-janm-border rounded-xl p-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition font-sans"></textarea>
@@ -505,7 +541,7 @@
                             </div>
                         </div>
                         <button type="button" id="btnExpandContext" onclick="smartExpandField('context')" class="shrink-0 whitespace-nowrap text-[11px] text-emerald-300 hover:text-emerald-200 flex items-center gap-1.5 font-medium bg-emerald-950/50 hover:bg-emerald-900/60 px-3 py-1.5 rounded-lg border border-emerald-500/40 transition shadow-sm">
-                            <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> <span id="labelExpandContext">Kembang Idea AI</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> <span id="labelExpandContext">Kembang Idea</span>
                         </button>
                     </div>
                     <textarea id="boxContext" rows="3" onfocus="handleFieldFocus('context')" oninput="compileRealtimePrompt()" placeholder="Taip ringkas (cth: 'video promosi kesedaran awam', 'tema rasmi JANM', atau 'rujuk AP 138'). Klik butang AI untuk memperincikan konteks rasmi atau kreatif mengikut keperluan tugasan." class="w-full bg-janm-obsidian/90 border border-janm-border rounded-xl p-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition font-sans"></textarea>
@@ -526,7 +562,7 @@
                             </div>
                         </div>
                         <button type="button" id="btnExpandOutput" onclick="smartExpandField('output')" class="shrink-0 whitespace-nowrap text-[11px] text-indigo-300 hover:text-indigo-200 flex items-center gap-1.5 font-medium bg-indigo-950/50 hover:bg-indigo-900/60 px-3 py-1.5 rounded-lg border border-indigo-500/40 transition shadow-sm">
-                            <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i> <span id="labelExpandOutput">Kembang Idea AI</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i> <span id="labelExpandOutput">Kembang Idea</span>
                         </button>
                     </div>
                     <textarea id="boxOutput" rows="3" onfocus="handleFieldFocus('output')" oninput="compileRealtimePrompt()" placeholder="Taip ringkas (cth: 'jadual matriks', 'format slaid/powerpoint', 'pdf/word/excel'). Klik butang AI untuk memperkayakan spesifikasi format hasil." class="w-full bg-janm-obsidian/90 border border-janm-border rounded-xl p-3 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400 transition font-sans"></textarea>
@@ -920,7 +956,7 @@
             if (isWarping) return;
             isWarping = true;
             warpSpeed = 8;
-            playCinematicWarpSound();
+            // V3: silent entry
 
             const gateway = document.getElementById('hyperGateway');
             if (gateway) {
@@ -1648,7 +1684,43 @@ PANDUAN KETAT:
                         pre { font-family: 'Courier New', monospace; background: #f8fafc; padding: 20px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 11pt; white-space: pre-wrap; }
                         .footer { margin-top: 36px; font-size: 9pt; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
                     </style>
-                </head>
+                
+<style id="modern-v3">
+:root{--page:#f1f5fb;--panel:#fff;--soft:#edf2f9;--ink:#172b49;--muted:#52647e;--line:#dce5f0;--accent:#2458c6;--gold:#946b13;--shadow:0 8px 30px #17365b0b;color-scheme:light}
+:root[data-theme=dark]{--page:#0b1930;--panel:#142640;--soft:#102039;--ink:#eef4ff;--muted:#b6c6dc;--line:#304762;--accent:#91b8ff;--gold:#f0cf78;--shadow:0 8px 30px #0002;color-scheme:dark}
+body.cyber-bg{background:radial-gradient(ellipse at 85% 0%,#5785d615,transparent 50%),var(--page);color:var(--ink);font-size:14px;display:block}
+body .glass-panel,body .glass-panel:hover{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+body header,body footer{background:var(--panel)!important;border-color:var(--line)!important;color:var(--ink)}
+body :is(.text-white,.text-slate-100,.text-slate-200){color:var(--ink)}
+body :is(.text-slate-300,.text-slate-400,.text-slate-500){color:var(--muted)}
+body [class*="text-amber-" ]{color:var(--gold)}
+body [class*="text-cyan-"],body [class*="text-blue-"],body [class*="text-indigo-"]{color:var(--accent)}
+body [class*="text-emerald-"]{color:#16805a} :root[data-theme=dark] body [class*="text-emerald-"]{color:#75e3b4}
+body [class*="text-rose-"]{color:#b42345}:root[data-theme=dark] body [class*="text-rose-"]{color:#ff9eaf}
+body :is([class*="bg-janm-"],[class*="bg-slate-9"],[class*="bg-blue-950"],[class*="bg-cyan-950"],[class*="bg-amber-950"],[class*="bg-indigo-950"],[class*="bg-emerald-950"],[class*="bg-rose-950"]):not(header):not(footer){background-color:var(--soft);background-image:none}
+body [class*="border-"]{border-color:var(--line)}
+body :is(button,a,select){transition:background .18s,box-shadow .18s;}
+body button:hover,body a:hover{filter:brightness(.96)}
+body :is(button,a,select,textarea):focus-visible{outline:3px solid #6d9bf0;outline-offset:3px}
+body textarea{background:var(--soft)!important;color:var(--ink)!important;font-size:14px!important;line-height:1.65;min-height:116px;resize:vertical;border:1px solid var(--line)!important}
+body textarea::placeholder{color:var(--muted);opacity:.85}
+body .font-mono{font-family:inherit} body .font-display{font-family:inherit}
+body #displayRealtimePrompt{background:var(--soft);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.7;overflow-wrap:anywhere;height:340px}
+body button[onclick="copyGeneratedPrompt()"],body button[onclick="launchGatewaySequence()"],body #btnModeStandard.bg-amber-500,body #btnModeGems.bg-cyan-400{background:#2458c6!important;color:white!important;box-shadow:none}
+body button[onclick="copyGeneratedPrompt()"] *{color:white!important}
+body #hyperGateway{background:var(--page)!important;overflow:auto} #warpTunnelCanvas{display:none} #hyperGateway h1{color:var(--ink);background:none} #hyperGateway .animate-aura-pulse,#hyperGateway .animate-bot-float{animation:none}
+body #hyperGateway .text-slate-950{color:white} body #hyperGateway .relative.w-64{width:180px;height:180px} body #hyperGateway .w-52{width:150px;height:150px} body #hyperGateway img.animate-bot-float{width:110px;height:110px}
+body header>div{height:auto;min-height:72px;max-width:none;flex-wrap:wrap;padding:12px 24px} body header>div>div:last-child{display:none}
+#v3shell{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1600px;margin:auto;gap:20px;padding:20px 24px} #v3shell main{padding:0;min-width:0;max-width:none} #v3sidebar{position:sticky;top:94px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+#v3sidebar button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px;border-radius:10px;color:var(--ink);font-size:13px} #v3sidebar button:hover,#v3sidebar button[aria-current=page]{background:var(--soft);color:var(--accent)} #v3sidebar small{display:block;color:var(--muted);padding:12px 10px 6px;font-size:11px;letter-spacing:.08em} #v3sidebar select{width:100%;max-width:none;color:var(--ink);font-size:12px} #v3sidebar .relative{margin:6px 0}
+#v3intro{margin:0 0 18px} #v3intro h1{font-size:28px;font-weight:800;letter-spacing:-.04em} #v3intro p{color:var(--muted);margin-top:4px} #v3theme,#v3collapse{border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);background:var(--soft)} #v3shell.compact{grid-template-columns:64px minmax(0,1fr)} #v3shell.compact #v3sidebar{padding:8px} #v3shell.compact #v3sidebar :is(span,small,.relative){display:none} #v3shell.compact #v3sidebar button{justify-content:center;padding:12px 0}
+#v3analysis{position:static!important} #v3analysis .font-mono{font-family:inherit} #v3mentor{border-top:1px solid var(--line)} #v3mentor .w-20{width:56px;height:56px} #v3mentor .w-20 img{object-fit:contain} #v3workspace>div{min-width:0} #v3workspace>div:last-child>div{position:sticky;top:94px;flex-grow:0} #v3workspace h3{white-space:normal;font-size:14px} #v3workspace h3+p{white-space:normal} #v3workspace textarea+div{flex-wrap:wrap;font-size:11px} #v3workspace .shadow-2xl{box-shadow:var(--shadow)}
+#v3notice{padding:12px 15px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:var(--panel);font-size:12px;margin-bottom:16px} #v3stats[hidden],#v3workspace[hidden],#v3analysis[hidden],#v3mentor[hidden],#v3notice[hidden]{display:none!important}
+@media(max-width:1100px){#v3shell{grid-template-columns:180px minmax(0,1fr);padding:14px;gap:14px} #v3workspace{display:block} #v3workspace>div:last-child{margin-top:16px} #v3workspace>div:last-child>div{position:static}}
+@media(max-width:700px){#v3shell,#v3shell.compact{display:block;padding:12px} #v3sidebar{position:static;display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px;padding:8px} #v3sidebar button{width:auto;padding:9px;font-size:12px} #v3sidebar small,#v3collapse{display:none} #v3sidebar .relative{width:100%} body header>div{padding:10px 12px} body header img{max-width:100px} body header .whitespace-nowrap{white-space:normal} #v3intro h1{font-size:23px} #v3workspace .truncate{white-space:normal} #v3workspace .font-mono{white-space:normal} #v3workspace button{white-space:normal} #v3mentor .font-mono{white-space:normal} }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
                 <body>
                     <div class="header">
                         <p class="title">JABATAN AKAUNTAN NEGARA MALAYSIA</p>
@@ -1879,8 +1951,7 @@ PANDUAN KETAT:
         }
 
         function updateServerData(action, isNewVisitor = false, isNewSession = false) {
-    // KOD BETUL:
-if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('TAMPAL_URL')) return;
+    if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('https://script.google.com/macros/s/AKfycbw84TSjGOk8yVqjWlvR7myQ0VsaeNwKR__FIVdR1kaiQNrNEfDABYBOCepGsc8W3eID/exec')) return;
 
     fetch(GAS_WEB_APP_URL, {
         method: 'POST',
@@ -1918,5 +1989,16 @@ if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('TAMPAL_URL')) return;
             initializeTrafficIntelligence();
         });
     </script>
-</body>
-</html>
+<script id="modern-v3-script">
+(()=>{const q=s=>document.querySelector(s);const main=q('main');const [stats,analysis,mentor,workspace]=Array.from(main.children);stats.id='v3stats';analysis.id='v3analysis';mentor.id='v3mentor';workspace.id='v3workspace';
+const shell=document.createElement('div');shell.id='v3shell';main.before(shell);const nav=document.createElement('aside');nav.id='v3sidebar';nav.setAttribute('aria-label','Navigasi ruang kerja');shell.append(nav,main);
+nav.innerHTML=`<small>RUANG KERJA · V3.0</small><button id="v3build" aria-current="page" title="Bina prompt"><i class="fa-solid fa-pen-to-square"></i><span>Bina Prompt</span></button><button id="v3templates" title="Contoh pantas"><i class="fa-solid fa-layer-group"></i><span>Contoh Pantas</span></button><div id="v3preset"></div><button onclick="openVaultModal()" title="Koleksi saya"><i class="fa-solid fa-bookmark"></i><span>Koleksi Saya</span></button><button id="v3gems" title="Gemini Gems"><i class="fa-solid fa-gem"></i><span>Gemini Gems</span></button><small>SOKONGAN</small><button onclick="openHelpDialog()" title="Panduan"><i class="fa-solid fa-circle-question"></i><span>Panduan RTCO</span></button><button id="v3traffic" title="Statistik"><i class="fa-solid fa-chart-simple"></i><span>Statistik</span></button><button onclick="reopenGateway()" title="Pusat AI"><i class="fa-solid fa-door-open"></i><span>Pusat AI</span></button><button id="v3reset" title="Kosongkan"><i class="fa-solid fa-rotate-left"></i><span>Kosongkan</span></button><button id="v3collapse" title="Kecilkan navigasi" aria-expanded="true"><i class="fa-solid fa-bars"></i><span>Kecilkan menu</span></button>`;
+q('#v3preset').append(q('#presetSelector').parentElement);const intro=document.createElement('section');intro.id='v3intro';intro.innerHTML='<h1>Bina prompt baharu</h1><p>Daripada idea kepada arahan berimpak. Susun arahan anda dengan kerangka RTCO.</p>';main.prepend(intro);const notice=document.createElement('div');notice.id='v3notice';notice.textContent='Integriti digital: Jangan masukkan maklumat terperingkat, data peribadi atau dokumen sulit tanpa kebenaran. Semak hasil AI sebelum digunakan.';workspace.before(notice);
+const theme=document.createElement('button');theme.id='v3theme';theme.type='button';q('header>div').append(theme);function setTheme(t){document.documentElement.dataset.theme=t;theme.textContent=t==='dark'?'☀  Tema cerah':'☾  Tema gelap';try{localStorage.setItem('janm_rtco_v3_theme',t)}catch(e){}}let saved='light';try{saved=localStorage.getItem('janm_rtco_v3_theme')||'light'}catch(e){}setTheme(saved==='dark'?'dark':'light');theme.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+function view(stat){stats.hidden=!stat;[analysis,mentor,workspace,notice].forEach(e=>e.hidden=stat);intro.querySelector('h1').textContent=stat?'Statistik penggunaan':'Bina prompt baharu';intro.querySelector('p').textContent=stat?'Status sambungan dan metrik penggunaan aplikasi.':'Daripada idea kepada arahan berimpak. Susun arahan anda dengan kerangka RTCO.';q('#v3build').setAttribute('aria-current',stat?'false':'page');q('#v3traffic').setAttribute('aria-current',stat?'page':'false')}
+q('#v3build').onclick=()=>view(false);q('#v3traffic').onclick=()=>view(true);q('#v3templates').onclick=()=>{view(false);shell.classList.remove('compact');q('#v3collapse').setAttribute('aria-expanded','true');q('#presetSelector').focus()};q('#v3gems').onclick=()=>{view(false);switchPromptMode('gems')};q('#v3reset').onclick=()=>{if(confirm('Kosongkan semua medan RTCO?'))clearRTCOFields()};q('#v3collapse').onclick=()=>{let c=shell.classList.toggle('compact');q('#v3collapse').setAttribute('aria-expanded',String(!c))};view(false);
+// Baseline GAS guard blocks all requests; do not represent placeholders as live metrics.
+window.addEventListener('DOMContentLoaded',()=>{['statUniqueVisitors','statTotalViews','statPromptsGenerated','statActiveUsers'].forEach(id=>document.getElementById(id).textContent='—');stats.querySelector('.font-display').textContent='Statistik penggunaan · Sambungan belum disahkan';});
+})();
+</script>
+</body></html>
