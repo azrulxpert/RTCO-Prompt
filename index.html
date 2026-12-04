@@ -2019,4 +2019,45 @@ body #hyperGateway button[onclick="launchGatewaySequence()"]{display:inline-flex
  render();
 })();
 </script>
+
+<style id="rtco-2b-style">
+#rtco2b{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);font-size:13px}#rtco2b .drafthead,#rtco2b .draftactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}#rtco2b .drafthead{justify-content:space-between}#rtco2b strong{font-size:15px}#rtco2b p,#rtco2b-count,#rtco2b-status{color:var(--muted);line-height:1.5;font-size:12px}#rtco2b button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:9px 12px;min-height:40px;font-weight:700}#rtco2b button:disabled{opacity:.45;cursor:default}#rtco2b button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}#rtco2b .drafttoggle{display:flex;align-items:center;gap:8px;font-weight:700}#rtco2b input{accent-color:#2458c6;width:18px;height:18px}#rtco2b p{margin:8px 0}#rtco2b-recovery{margin-top:12px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px}#rtco2b [hidden]{display:none!important}#rtco2b-restore{background:#2458c6!important;color:white!important}
+</style>
+<script id="rtco-2b-script">
+(()=>{
+'use strict';
+const fields=['Rules','Task','Context','Output'].map(n=>document.getElementById('box'+n));
+const anchor=document.getElementById('rtco2a');if(!anchor||fields.some(f=>!f))return;
+const KEY='janm_rtco_v3_draft_2b', PREF='janm_rtco_v3_autosave_2b', TTL=7*86400000, LIMIT=50;
+const panel=document.createElement('section');panel.id='rtco2b';panel.innerHTML=`<div class="drafthead"><strong>Smart Draft & History</strong><span id="rtco2b-status" role="status"></span></div><div class="draftactions"><button type="button" id="rtco2b-undo">↶ Undo</button><button type="button" id="rtco2b-redo">↷ Redo</button><span id="rtco2b-count"></span></div><label class="drafttoggle"><input type="checkbox" id="rtco2b-auto"> AutoSave pada peranti ini</label><p>Storan lokal tidak terenkripsi. Jangan masukkan maklumat sulit atau data peribadi. Draf luput selepas 7 hari; sejarah hanya dalam sesi ini.</p><button type="button" id="rtco2b-discard">Padam draf tersimpan</button><div id="rtco2b-recovery" hidden><strong>Draf terdahulu ditemui</strong><p id="rtco2b-info"></p><div class="draftactions"><button type="button" id="rtco2b-restore">Pulihkan Draf</button><button type="button" id="rtco2b-new">Mulakan Baharu</button></div></div>`;anchor.after(panel);
+const get=n=>document.getElementById('rtco2b-'+n), status=s=>get('status').textContent=s;
+const snapshot=()=>({fields:fields.map(f=>f.value),mode:currentPromptMode,preset:document.getElementById('presetSelector').value});
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b), valid=s=>s&&Array.isArray(s.fields)&&s.fields.length===4&&s.fields.every(v=>typeof v==='string')&&['standard','gems'].includes(s.mode)&&typeof s.preset==='string';
+let enabled=false,pending=null,history=[snapshot()],index=0,applying=false,timer=null,groupTimer=null,group=null,storageOK=true;
+function read(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;return null}}
+function write(k,v){try{localStorage.setItem(k,v);return true}catch(e){storageOK=false;return false}}
+function remove(k){try{localStorage.removeItem(k);return true}catch(e){storageOK=false;return false}}
+function closeGroup(){clearTimeout(groupTimer);group=null;}
+function refresh(){get('undo').disabled=index===0;get('redo').disabled=index===history.length-1;get('count').textContent=`${index+1}/${history.length} rekod`;get('auto').checked=enabled;get('recovery').hidden=!pending;get('discard').disabled=!pending&&!enabled&&!read(KEY);}
+function save(){clearTimeout(timer);if(!enabled||pending)return;const s=snapshot();if(!s.fields.some(v=>v.trim())){status(remove(KEY)?'Tiada draf':'Gagal memadam draf');return}const now=Date.now();status(write(KEY,JSON.stringify({version:1,savedAt:now,state:s}))?'Disimpan '+new Date(now).toLocaleTimeString('ms-MY'):'Gagal menyimpan draf');}
+function schedule(){if(!enabled||pending)return;clearTimeout(timer);status('Menunggu simpanan…');timer=setTimeout(save,500);}
+function capture(source=null){if(applying)return;const s=snapshot();if(equal(s,history[index]))return;if(source&&group===source&&index===history.length-1&&index>0){history[index]=s;}else{history=history.slice(0,index+1);history.push(s);if(history.length>LIMIT)history.shift();index=history.length-1;}closeGroup();if(source){group=source;groupTimer=setTimeout(closeGroup,650)}refresh();schedule();}
+const original=window.compileRealtimePrompt;
+window.compileRealtimePrompt=function(...args){const result=original.apply(this,args);if(!fields.includes(document.activeElement))closeGroup();capture(fields.includes(document.activeElement)?document.activeElement:null);return result;};
+// Explicit boundaries for programmatic operations, including asynchronous expansion.
+for(const name of ['applyPresetTemplate','loadVaultItem','clearRTCOFields','switchPromptMode','smartExpandField']){const fn=window[name];if(typeof fn!=='function')continue;window[name]=function(...args){closeGroup();const result=fn.apply(this,args);closeGroup();capture();if(result&&typeof result.then==='function')return result.finally(()=>{closeGroup();capture()});return result;};}
+function apply(s){applying=true;closeGroup();try{fields.forEach((f,i)=>f.value=s.fields[i]);document.getElementById('presetSelector').value=s.preset;if(currentPromptMode!==s.mode)window.switchPromptMode(s.mode);else window.compileRealtimePrompt();}finally{applying=false}refresh();schedule();}
+function move(delta){closeGroup();capture();const next=index+delta;if(next<0||next>=history.length)return;index=next;apply(history[index]);}
+get('undo').onclick=()=>move(-1);get('redo').onclick=()=>move(1);
+fields.forEach(f=>{f.addEventListener('blur',closeGroup);f.addEventListener('keydown',e=>{if(e.isComposing||e.altKey||!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();if(k==='z'||k==='y'){e.preventDefault();move(k==='y'||e.shiftKey?1:-1)}})});
+function discard(){clearTimeout(timer);if(!remove(KEY)){status('Gagal memadam draf');return false}pending=null;status(enabled?'AutoSave aktif · tiada draf':'AutoSave OFF');refresh();return true;}
+get('auto').onchange=()=>{if(get('auto').checked){if(!confirm('Aktifkan simpanan lokal? Draf tidak terenkripsi. Elakkan komputer gunasama dan maklumat sulit.')){refresh();return}if(!write(PREF,'on')){status('Storan tidak tersedia');refresh();return}enabled=true;status('AutoSave aktif');schedule();}else{enabled=false;clearTimeout(timer);const prefOK=write(PREF,'off');const removed=discard();if(!prefOK||!removed)status('AutoSave dihentikan dalam sesi; semak storan pelayar');}refresh();};
+get('discard').onclick=()=>{if(!confirm('Padam draf tersimpan dan hentikan AutoSave? Kandungan semasa tidak dipadam.'))return;enabled=false;const ok=write(PREF,'off');const deleted=discard();if(!ok||!deleted)status('AutoSave dihentikan dalam sesi; semak storan pelayar');refresh();};
+get('restore').onclick=()=>{if(!pending)return;if(Date.now()-pending.savedAt>=TTL){discard();return}if(snapshot().fields.some(v=>v.trim())&&!confirm('Gantikan kandungan semasa dengan draf terdahulu?'))return;const s=pending.state;pending=null;apply(s);capture();status('Draf dipulihkan');refresh();};
+get('new').onclick=()=>{if(confirm('Padam draf terdahulu? Kandungan semasa dikekalkan.'))discard();};
+enabled=read(PREF)==='on';const raw=read(KEY);if(raw){try{const d=JSON.parse(raw);if(enabled&&d.version===1&&valid(d.state)&&Number.isFinite(d.savedAt)&&d.savedAt<=Date.now()&&Date.now()-d.savedAt<TTL){pending=d;get('info').textContent=`${d.state.fields.filter(v=>v.trim()).length}/4 medan · ${new Date(d.savedAt).toLocaleString('ms-MY')}`;}else remove(KEY)}catch(e){remove(KEY)}}
+status(!storageOK?'Storan tidak tersedia':pending?'Draf menunggu pemulihan':enabled?'AutoSave aktif':'AutoSave OFF');refresh();
+window.addEventListener('pagehide',()=>{if(enabled&&!pending)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&enabled&&!pending)save()});
+})();
+</script>
 </body></html>
