@@ -1978,4 +1978,45 @@ body #hyperGateway button[onclick="launchGatewaySequence()"]{display:inline-flex
 #hyperGateway .gw-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff25;padding-top:18px;font-size:11px;color:#b9c9df!important}
 @keyframes gwFloat{50%{transform:translateY(-6px)}} @media(max-width:680px){#hyperGateway .gw-grid{grid-template-columns:1fr;gap:24px;padding:24px 0} #hyperGateway .gw-visual{grid-row:1} #hyperGateway .gw-orbit{width:140px;margin-bottom:10px} #hyperGateway .gw-brand img{max-width:105px;height:48px} #hyperGateway .gw-brand{gap:10px;font-size:11px} #hyperGateway .gw-card{border-radius:22px} #hyperGateway .gw-copy button{width:100%}} @media(prefers-reduced-motion:reduce){#hyperGateway *,#hyperGateway.portal-smooth-fade{animation:none!important;transition:none!important}}
 </style>
+
+<style id="rtco-2a-style">
+#rtco2a{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+#rtco2a h2{font-size:16px;font-weight:800;margin:0 0 5px} #rtco2a p,#rtco2a-guide p{color:var(--muted);font-size:13px;line-height:1.6;margin:5px 0}
+#rtco2a .modebar,#rtco2a-nav .steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#rtco2a button,#rtco2a-nav button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:42px}
+#rtco2a button[aria-pressed=true],#rtco2a-nav button[aria-current=step],#rtco2a-nav #rtco2a-next{background:#2458c6;color:white;border-color:#2458c6}
+#rtco2a button:focus-visible,#rtco2a-nav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#rtco2a-nav button:disabled{opacity:.45;cursor:default} #rtco2a-nav .steps button{flex:1;min-width:56px;padding:8px 4px} #rtco2a-nav .actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+#rtco2a-guide{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px} #rtco2a-guide strong{color:var(--ink);font-size:14px}
+#rtco2a-nav{margin-top:12px} #v3workspace [data-rtco2a-field][hidden],#rtco2a [hidden],#rtco2a-nav[hidden]{display:none!important}
+#v3workspace[data-rtco2a-mode=guided] [data-rtco2a-field] textarea{min-height:180px}
+@media(max-width:480px){#rtco2a{padding:12px}#rtco2a .modebar button{flex:1}#rtco2a-nav .steps{gap:4px}}
+</style>
+<script id="rtco-2a-script">
+(()=>{
+ const ws=document.getElementById('v3workspace');
+ const fields=['Rules','Task','Context','Output'].map(n=>document.getElementById('box'+n));
+ if(!ws||fields.some(f=>!f))return;
+ const cards=fields.map(f=>f.closest('.glass-panel'));
+ if(cards.some(c=>!c)||new Set(cards).size!==4||cards.some(c=>c.parentElement!==cards[0].parentElement))return;
+ const col=cards[0].parentElement;
+ const names=['Rules','Task','Context','Output'];
+ const hints=[['Siapakah peranan AI?','Nyatakan kepakaran, gaya komunikasi dan batasan.','Contoh: Anda ialah juruaudit sektor awam yang menulis secara profesional.'],['Apakah tugas yang perlu dilakukan?','Nyatakan tindakan, skop dan hasil yang ingin dicapai.','Contoh: Rangka senarai semak semakan dokumen kewangan.'],['Apakah konteks yang perlu diketahui?','Nyatakan audiens, latar belakang dan rujukan yang dibenarkan. Elakkan maklumat sulit.','Contoh: Untuk latihan dalaman menggunakan data rekaan.'],['Bagaimanakah hasil perlu disampaikan?','Nyatakan format, bahasa, panjang dan struktur.','Contoh: Jadual dalam Bahasa Melayu dengan lajur kriteria, semakan dan catatan.']];
+ cards.forEach((c,i)=>c.dataset.rtco2aField=names[i]);
+ const panel=document.createElement('section');panel.id='rtco2a';panel.innerHTML=`<h2>Mod pembinaan prompt</h2><p id="rtco2a-desc"></p><div class="modebar" role="group" aria-label="Mod ruang kerja"><button type="button" id="rtco2a-expert" aria-pressed="true">Expert Mode</button><button type="button" id="rtco2a-guided" aria-pressed="false">Guided Mode</button></div><div id="rtco2a-guide" hidden aria-live="polite"><strong id="rtco2a-question"></strong><p id="rtco2a-hint"></p><p id="rtco2a-example"></p></div>`;
+ col.prepend(panel);
+ const nav=document.createElement('section');nav.id='rtco2a-nav';nav.hidden=true;nav.innerHTML=`<p id="rtco2a-progress" aria-live="polite" style="font-size:13px;color:var(--muted)"></p><div class="steps" role="group" aria-label="Langkah RTCO">${names.map((n,i)=>`<button type="button" data-step="${i}">${n}</button>`).join('')}</div><div class="actions"><button type="button" id="rtco2a-prev">← Kembali</button><button type="button" id="rtco2a-next">Seterusnya →</button></div>`;col.append(nav);
+ const get=id=>document.getElementById('rtco2a-'+id);
+ let mode='expert',step=0;try{if(localStorage.getItem('janm_rtco_v3_workspace_mode')==='guided')mode='guided'}catch(e){}
+ function progress(){const count=fields.filter(f=>f.value.trim()).length;get('progress').textContent=`Langkah ${step+1} / 4 · ${count} daripada 4 medan diisi`;nav.querySelectorAll('[data-step]').forEach((b,i)=>{b.textContent=names[i]+(fields[i].value.trim()?' ✓':'');b.setAttribute('aria-label',names[i]+(fields[i].value.trim()?' diisi':' belum diisi'));});}
+ function render(){ws.dataset.rtco2aMode=mode;const guided=mode==='guided';cards.forEach((c,i)=>c.hidden=guided&&i!==step);get('expert').setAttribute('aria-pressed',String(!guided));get('guided').setAttribute('aria-pressed',String(guided));get('guide').hidden=!guided;nav.hidden=!guided;get('desc').textContent=guided?'Bina arahan satu langkah pada satu masa. Anda boleh melangkau dan kembali pada bila-bila masa.':'Sunting keempat-empat komponen RTCO serentak.';['question','hint','example'].forEach((n,i)=>get(n).textContent=hints[step][i]);nav.querySelectorAll('[data-step]').forEach((b,i)=>b.setAttribute('aria-current',i===step?'step':'false'));get('prev').disabled=step===0;get('next').textContent=step===3?'Semak semua medan →':'Seterusnya →';progress();}
+ function changeMode(m){mode=m;try{localStorage.setItem('janm_rtco_v3_workspace_mode',m)}catch(e){}render();}
+ function go(i){step=Math.max(0,Math.min(3,i));render();fields[step].focus();}
+ get('expert').onclick=()=>changeMode('expert');get('guided').onclick=()=>changeMode('guided');get('prev').onclick=()=>go(step-1);get('next').onclick=()=>{if(step===3){changeMode('expert');get('expert').focus()}else go(step+1)};nav.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>go(Number(b.dataset.step)));
+ fields.forEach(f=>f.addEventListener('input',progress));
+ // Existing compiler updates the preview after presets, vault loads, expansion and reset.
+ const preview=document.getElementById('displayRealtimePrompt');if(preview)new MutationObserver(progress).observe(preview,{childList:true,characterData:true,subtree:true});
+ render();
+})();
+</script>
 </body></html>
