@@ -1879,27 +1879,34 @@ PANDUAN KETAT:
         }
 
         function updateServerData(action, isNewVisitor = false, isNewSession = false) {
-            if(!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('TAMPAL_URL')) return;
+    if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('TAMPAL_URL')) return;
 
-            fetch(GAS_WEB_APP_URL, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8',
-                },
-                body: JSON.stringify({
-                    action: action,
-                    isNewVisitor: isNewVisitor,
-                    isNewSession: isNewSession
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    updateTrafficUI(data.unique, data.sessions, data.prompts);
-                }
-            })
-            .catch(error => console.error("Ralat menyambung ke pangkalan data:", error));
+    fetch(GAS_WEB_APP_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify({
+            action: action,
+            isNewVisitor: isNewVisitor,
+            isNewSession: isNewSession
+        })
+    })
+    .then(response => response.text())
+    .then(text => {
+        try {
+            const data = JSON.parse(text);
+            if (data.status === 'success') {
+                updateTrafficUI(data.unique, data.sessions, data.prompts);
+            } else {
+                console.error("Ralat dari GAS:", data.message);
+            }
+        } catch (e) {
+            console.error("GAS tidak pulangkan JSON (mungkin isu akses 'Anyone' atau ralat skrip):", text.substring(0, 200));
         }
+    })
+    .catch(error => console.error("Ralat rangkaian / CORS:", error));
+}
 
         function registerPromptGenerationEvent() {
             updateServerData('prompt');
